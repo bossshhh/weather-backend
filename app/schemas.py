@@ -29,3 +29,11 @@ class WeatherCreate(BaseModel):
             raise ValueError("start date cannot be after end date")
         # return complete validated model.
         return self
+
+
+class WeatherRead(BaseModel):
+    id: int
+    location: str
+    start_date: date
+    end_date: date
+    weather_data: dict
