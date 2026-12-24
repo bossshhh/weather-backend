@@ -5,7 +5,7 @@ import json
 from fastapi import APIRouter, HTTPException, status
 from fastapi.responses import StreamingResponse
 from pydantic import ValidationError
-from sqlmodel import select
+from sqlmodel import select, col
 
 from app.models import WeatherRecord
 from app.schemas import (
@@ -52,9 +52,10 @@ def create_weather(
 
 
 # READ all saved weather records.
+# READ all saved weather records.
 @router.get("/", response_model=list[WeatherRead])
 def read_weather(session: SessionDep):
-    statement = select(WeatherRecord).order_by(WeatherRecord.id)
+    statement = select(WeatherRecord).order_by(col(WeatherRecord.id))
 
     records = session.exec(statement).all()
 
@@ -65,7 +66,7 @@ def read_weather(session: SessionDep):
 # mistake the word "export" for a record ID.
 @router.get("/export")
 def export_weather(session: SessionDep):
-    records = session.exec(select(WeatherRecord).order_by(WeatherRecord.id)).all()
+    records = session.exec(select(WeatherRecord).order_by(col(WeatherRecord.id))).all()
 
     # Create the CSV in memory instead of saving a temporary file.
     output = io.StringIO()
